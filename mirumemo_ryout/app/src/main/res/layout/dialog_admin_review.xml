@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 画面名：感想編集
-ボタン→遷移先：各行の編集・削除→同ポップ内／閉じる→AdminWorkDetailActivity -->
+ボタン→遷移先：閉じる→AdminWorkDetailActivity
+公開設定は確認のみ。管理者による変更は不可。
+非公開感想は、違反報告のある感想だけを管理対象にする。
+対象データの取得・権限制御は後工程。 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,13 +14,25 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".AdminReviewDialogFragment">
-    <!-- コンテンツ -->
 
+    <!-- コンテンツ -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="400dp"
         android:padding="16dp"
         android:orientation="vertical">
+
+        <!-- 管理範囲の案内 -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_admin_review_scope"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/mm_admin_review_tv_scope_text"
+            android:textColor="@color/mm_text"
+            android:textSize="14sp" />
+
+        <!-- 感想一覧 -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_reviews"
             android:layout_width="match_parent"
@@ -28,6 +43,7 @@
             tools:itemCount="3"
             tools:listitem="@layout/item_review" />
 
+        <!-- 閉じる -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_close"
             android:layout_width="match_parent"

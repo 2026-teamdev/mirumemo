@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
@@ -11,69 +10,91 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Mirumemo">
-        <activity
-            android:name=".ViolationReportActivity"
-            android:exported="false" />
+
+        <!-- 起動画面：ロゴ表示後にログイン画面を表示 -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.Mirumemo.Starting">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 会員登録 -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
+
         <activity
             android:name=".RegisterConfirmActivity"
             android:exported="false" />
+
+        <!-- パスワード再設定 -->
         <activity
             android:name=".PasswordEmailActivity"
             android:exported="false" />
+
         <activity
             android:name=".PasswordEmailSentActivity"
             android:exported="false" />
-        <activity
-            android:name=".PasswordResetCompleteActivity"
-            android:exported="false" />
+
         <activity
             android:name=".PasswordResetActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".PasswordResetCompleteActivity"
+            android:exported="false" />
+
+        <!-- 会員機能 -->
         <activity
             android:name=".MyPageActivity"
             android:exported="false" />
+
         <activity
             android:name=".RecordActivity"
             android:exported="false" />
+
         <activity
             android:name=".HistoryActivity"
             android:exported="false" />
+
         <activity
             android:name=".ProfileActivity"
             android:exported="false" />
-        <activity
-            android:name=".AdminWorksActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AdminWorkDetailActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AdminWorkRegisterActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AdminUsersActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AdminUserManageActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AdminStatsActivity"
-            android:exported="false" />
+
+        <!-- 違反報告 -->
         <activity
             android:name=".ViolationReportActivity"
             android:exported="false" />
-    </application>
 
+        <!-- 管理者機能 -->
+        <activity
+            android:name=".AdminWorksActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminWorkDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminWorkRegisterActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminUsersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminUserManageActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminStatsActivity"
+            android:exported="false" />
+    </application>
 </manifest>

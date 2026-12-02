@@ -6,4 +6,16 @@
     </style>
 
     <style name="Theme.Mirumemo" parent="Base.Theme.Mirumemo" />
+
+    <!-- 起動直後からロゴを表示 -->
+    <style
+        name="Theme.Mirumemo.Starting"
+        parent="Theme.SplashScreen">
+
+        <item name="windowSplashScreenBackground">@color/mm_splash_background</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo_splash_system</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.Mirumemo</item>
+    </style>
 </resources>

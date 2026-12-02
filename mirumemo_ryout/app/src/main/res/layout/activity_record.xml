@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 画面名：視聴記録
 ボタン→遷移先：登録→同画面（保存処理は後工程）
-ボトムナビ：nav_mypage→MyPageActivity／nav_record→RecordActivity／nav_history→HistoryActivity／nav_profile→ProfileActivity／nav_admin_works→AdminWorksActivity／nav_admin_users→AdminUsersActivity／nav_admin_stats→AdminStatsActivity／nav_admin_genres→AdminGenresActivity -->
+登録済みの記録を編集するときも、この画面を使用する。
+公開時の感想必須判定、公開設定の保存・復元、#タグの解析は後工程。
+ボトムナビ：
+nav_mypage→MyPageActivity
+nav_record→RecordActivity
+nav_history→HistoryActivity
+nav_profile→ProfileActivity -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,30 +18,33 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".RecordActivity">
-    <!-- トップバー -->
 
+    <!-- トップバー -->
     <include
         layout="@layout/layout_top_bar_member" />
 
-    <!-- コンテンツ -->
-
+    <!-- 入力エリア -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:fillViewport="true">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp"
             android:orientation="vertical">
+
+            <!-- 作品名 -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/mm_record_et_work_title_hint"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                app:boxStrokeColor="@color/mm_primary">
+
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_work_title"
                     android:layout_width="match_parent"
@@ -46,13 +55,15 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- 視聴状況 -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/mm_record_actv_watch_status_hint"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+                app:boxStrokeColor="@color/mm_primary">
+
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actv_watch_status"
                     android:layout_width="match_parent"
@@ -63,13 +74,15 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- 視聴媒体 -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/mm_record_actv_watch_media_hint"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+                app:boxStrokeColor="@color/mm_primary">
+
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actv_watch_media"
                     android:layout_width="match_parent"
@@ -80,6 +93,7 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- 評価 -->
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tv_rating_label"
                 android:layout_width="match_parent"
@@ -98,13 +112,15 @@
                 android:progressTint="@color/mm_primary"
                 android:stepSize="0.5" />
 
+            <!-- 感想 -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/mm_record_et_review_hint"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                app:boxStrokeColor="@color/mm_primary">
+
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_review"
                     android:layout_width="match_parent"
@@ -118,6 +134,81 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- ジャンルタグ -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:hint="@string/mm_record_et_genre_tags_hint"
+                app:boxStrokeColor="@color/mm_primary"
+                app:helperText="@string/mm_record_tv_genre_tags_help_text">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_genre_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine"
+                    android:minHeight="48dp"
+                    android:textColor="@color/mm_text"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 公開設定：新規登録時は非公開 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tv_review_visibility_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mm_record_tv_visibility_label_text"
+                    android:textColor="@color/mm_text"
+                    android:textSize="16sp" />
+
+                <RadioGroup
+                    android:id="@+id/rg_review_visibility"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checkedButton="@id/rb_review_private"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rb_review_private"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:buttonTint="@color/mm_primary"
+                        android:text="@string/mm_record_rb_private_text"
+                        android:textColor="@color/mm_text"
+                        android:textSize="16sp" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rb_review_public"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:buttonTint="@color/mm_primary"
+                        android:text="@string/mm_record_rb_public_text"
+                        android:textColor="@color/mm_text"
+                        android:textSize="16sp" />
+                </RadioGroup>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tv_review_visibility_help"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mm_record_tv_visibility_help_text"
+                    android:textColor="@color/mm_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- 登録 -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_record_submit"
                 android:layout_width="match_parent"
@@ -133,7 +224,6 @@
     </ScrollView>
 
     <!-- ボトムナビゲーション -->
-
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"

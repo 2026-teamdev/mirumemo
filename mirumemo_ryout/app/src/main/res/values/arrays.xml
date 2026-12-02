@@ -1,3 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 固定カテゴリ -->
 <resources>
+
+    <string-array
+        name="mm_work_category_options">
+
+        <item>@string/mm_common_category_anime_text</item>
+
+        <item>@string/mm_common_category_drama_text</item>
+
+        <item>@string/mm_common_category_movie_text</item>
+
+        <item>@string/mm_common_category_other_text</item>
+    </string-array>
 </resources>

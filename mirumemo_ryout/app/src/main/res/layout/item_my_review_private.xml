@@ -1,6 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
+<!-- 画面名：自分の非公開感想
+本人だけに表示する。
+いいねマーク・いいね数・違反報告ボタンは配置しない。 -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="0dp"
+    app:cardBackgroundColor="@color/mm_background"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="0dp"
+    app:cardPreventCornerOverlap="false"
+    app:cardUseCompatPadding="false"
+    app:contentPadding="0dp"
+    app:strokeColor="@color/mm_border"
+    app:strokeWidth="1dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:orientation="vertical">
+
+        <!-- 投稿者 -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_review_user"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/item_member_review_tv_user_text"
+            android:textColor="@color/mm_text"
+            android:textSize="16sp" />
+
+        <!-- 作品の評価 -->
+        <RatingBar
+            android:id="@+id/rb_review_rating"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="@string/item_member_review_rb_rating_text"
+            android:isIndicator="true"
+            android:numStars="5"
+            android:progressTint="@color/mm_primary"
+            android:stepSize="0.5"
+            tools:rating="4" />
+
+        <!-- 感想本文 -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_review_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/item_member_review_tv_body_text"
+            android:textColor="@color/mm_text"
+            android:textSize="16sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

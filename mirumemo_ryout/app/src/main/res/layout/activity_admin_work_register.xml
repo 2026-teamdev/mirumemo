@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 画面名：作品登録
-ボタン→遷移先：画像を選択→画像選択（後工程）／登録・キャンセル→AdminWorksActivity
-ログアウト→MainActivity -->
+ボタン→遷移先：
+画像を選択→画像選択（後工程）
+登録・キャンセル→AdminWorksActivity（処理は後工程）
+カテゴリは固定4択。ジャンルタグは会員が視聴記録画面で入力する。 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,17 +16,19 @@
     tools:context=".AdminWorkRegisterActivity">
 
     <!-- コンテンツ -->
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:fillViewport="true">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp"
             android:orientation="vertical">
+
+            <!-- 作品画像 -->
             <ImageView
                 android:id="@+id/iv_work_image"
                 android:layout_width="match_parent"
@@ -46,13 +50,15 @@
                 app:backgroundTint="@color/mm_primary"
                 app:cornerRadius="12dp" />
 
+            <!-- 作品名 -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/mm_admin_work_register_et_work_title_hint"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                app:boxStrokeColor="@color/mm_primary">
+
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_work_title"
                     android:layout_width="match_parent"
@@ -63,47 +69,35 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- カテゴリ：アニメ・ドラマ・映画・その他 -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="@string/mm_admin_work_register_actv_work_genre_hint"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-                <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/actv_work_genre"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:minHeight="48dp"
-                    android:textColor="@color/mm_text"
-                    android:textSize="16sp" />
-            </com.google.android.material.textfield.TextInputLayout>
+                app:boxStrokeColor="@color/mm_primary">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actv_work_category"
-                    android:hint="@string/mm_admin_work_register_actv_work_category_hint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:hint="@string/mm_admin_work_register_actv_work_category_hint"
                     android:inputType="none"
                     android:minHeight="48dp"
                     android:textColor="@color/mm_text"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"
+                    app:simpleItems="@array/mm_work_category_options" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- あらすじ -->
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/mm_admin_work_register_et_work_sypnosis_hint"
-                app:boxStrokeColor="@color/mm_primary"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                app:boxStrokeColor="@color/mm_primary">
+
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_work_sypnosis"
                     android:layout_width="match_parent"
@@ -114,8 +108,7 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-
-
+            <!-- 登録 -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_work_register"
                 android:layout_width="match_parent"
@@ -128,6 +121,7 @@
                 app:backgroundTint="@color/mm_primary"
                 app:cornerRadius="12dp" />
 
+            <!-- キャンセル -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_cancel"
                 android:layout_width="match_parent"

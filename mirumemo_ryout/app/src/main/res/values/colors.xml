@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 共通色 -->
 <resources>
+    <!-- オープニングの背景 -->
+    <color
+        name="mm_splash_background">#FFFFFF</color>
+
     <color
         name="mm_background">#FFFBFE</color>
 

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 画面名：感想の1行 -->
+<!-- 画面名：管理者用の感想の1行
+公開設定は確認のみ。管理者は変更できない。 -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="0dp"
@@ -52,6 +54,16 @@
                 android:textColor="@color/mm_text"
                 android:textSize="16sp" />
         </LinearLayout>
+
+        <!-- 公開設定：表示のみ -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_review_visibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/mm_item_review_tv_visibility_text"
+            android:textColor="@color/mm_text"
+            android:textSize="14sp"
+            tools:text="公開設定：非公開（確認のみ）" />
 
         <!-- 感想本文 -->
         <com.google.android.material.textview.MaterialTextView
