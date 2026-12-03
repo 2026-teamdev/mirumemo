@@ -17,5 +17,32 @@
         <item name="windowSplashScreenAnimatedIcon">@drawable/logo_splash_system</item>
 
         <item name="postSplashScreenTheme">@style/Theme.Mirumemo</item>
+
+        <!-- メインカラー -->
+        <item name="colorPrimary">@color/mm_primary</item>
+        <item name="colorOnPrimary">@color/mm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/mm_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/mm_on_primary_container</item>
+
+        <!-- 星・ラジオボタンなどのアクセント -->
+        <item name="colorSecondary">@color/mm_primary</item>
+        <item name="colorOnSecondary">@color/mm_on_primary</item>
+        <item name="colorSecondaryContainer">@color/mm_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/mm_on_primary_container</item>
+        <item name="colorControlActivated">@color/mm_primary</item>
+
+        <!-- 画面・部品の背景 -->
+        <item name="android:colorBackground">@color/mm_background</item>
+        <item name="colorOnBackground">@color/mm_text</item>
+        <item name="colorSurface">@color/mm_surface</item>
+        <item name="colorOnSurface">@color/mm_text</item>
+        <item name="colorSurfaceVariant">@color/mm_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mm_home_secondary</item>
+        <item name="colorOutline">@color/mm_border</item>
+    </style>
+
+    <style name="ShapeAppearance.Mirumemo.NavIndicator"
+        parent="">
+        <item name="android:color">@color/mm_primary_container</item>
     </style>
 </resources>

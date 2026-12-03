@@ -1,96 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 画面名：マイページ
-ボタン→遷移先：作品タップ→WorkDetailDialogFragment
-ボトムナビ：nav_mypage→MyPageActivity／nav_record→RecordActivity／nav_history→HistoryActivity／nav_profile→ProfileActivity／nav_admin_works→AdminWorksActivity／nav_admin_users→AdminUsersActivity／nav_admin_stats→AdminStatsActivity／nav_admin_genres→AdminGenresActivity
-検索：キーボードの検索ボタンで一覧を絞り込む(処理は後工程) -->
+ボタン→遷移先：
+作品の泡→作品詳細ポップ（処理は後工程）
+ボトムナビ→各会員画面（処理は後工程）
+ランキングは仮の5作品を表示する試作版。 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mm_background"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
+    android:background="@color/mm_home_background"
+    android:fitsSystemWindows="true"
     tools:context=".MyPageActivity">
+
     <!-- トップバー -->
-
     <include
-        layout="@layout/layout_top_bar_member" />
+        layout="@layout/layout_top_bar_member"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-    <!-- コンテンツ -->
+    <!-- 検索欄 -->
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:hint="@string/mm_mypage_et_search_hint"
+        app:boxCornerRadiusTopStart="8dp"
+        app:boxCornerRadiusTopEnd="8dp"
+        app:boxCornerRadiusBottomStart="8dp"
+        app:boxCornerRadiusBottomEnd="8dp"
+        app:boxStrokeColor="@color/mm_bubble_border">
 
-    <LinearLayout
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/mm_home_text"
+            android:textSize="16sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- スクロールするコンテンツ -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="16dp"
-        android:orientation="vertical">
-        <!-- 検索欄 -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/til_search"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:fillViewport="true">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:minHeight="48dp"
-            android:hint="@string/mm_common_til_search_hint_work"
-            app:boxStrokeColor="@color/mm_primary"
-            app:startIconDrawable="@drawable/ic_search"
-            app:startIconTint="@color/mm_primary"
-            app:endIconMode="clear_text">
+            android:orientation="vertical">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/et_search"
+            <!-- ランキング -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_ranking"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:paddingStart="48dp"
-                android:inputType="text"
-                android:maxLines="1"
-                android:imeOptions="actionSearch"
-                android:textColor="@color/mm_text"
-                android:textSize="16sp" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginHorizontal="16dp"
+                android:text="@string/mm_mypage_tv_ranking_text"
+                android:textColor="@color/mm_home_text"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-        <!-- 検索結果の一覧と0件メッセージ -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
+            <!-- 泡はKotlinから配置 -->
+            <FrameLayout
+                android:id="@+id/fl_bubble_area"
+                android:layout_width="match_parent"
+                android:layout_height="500dp"
+                android:layout_marginTop="16dp"
+                android:clipChildren="true"
+                android:clipToPadding="true" />
+
+            <!-- 通常の作品一覧 -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_library"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:text="@string/mm_mypage_tv_library_text"
+                android:textColor="@color/mm_home_text"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_works"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@color/mm_list_background"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="16dp"
+                android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="3"
-                tools:itemCount="6"
-                tools:listitem="@layout/item_work" />
+                tools:listitem="@layout/item_work"
+                tools:itemCount="6" />
+        </LinearLayout>
+    </ScrollView>
 
-            <TextView
-                android:id="@+id/tv_empty_result"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/mm_common_tv_empty_result_text"
-                android:textColor="@color/mm_text"
-                android:textSize="14sp"
-                android:visibility="gone" />
-        </FrameLayout>
-    </LinearLayout>
-
-    <!-- ボトムナビゲーション -->
-
+    <!-- ボトムナビ -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/mm_background"
+        android:background="@color/mm_home_background"
         app:itemIconTint="@color/bottom_nav_item_color"
         app:itemTextColor="@color/bottom_nav_item_color"
         app:labelVisibilityMode="labeled"
-        app:menu="@menu/menu_member_bottom_nav" />
+        app:menu="@menu/menu_member_bottom_nav"
+        app:itemActiveIndicatorStyle="@style/ShapeAppearance.Mirumemo.NavIndicator"/>
 </LinearLayout>

@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 画面名：共通トップバー
-ボタン→遷移先：なし -->
-<LinearLayout
+<!-- 共通部品：会員用トップバー -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:padding="16dp"
-    android:gravity="center_vertical"
-    android:orientation="horizontal">
+    android:layout_height="56dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <!-- ロゴ -->
     <ImageView
         android:id="@+id/iv_logo"
         android:layout_width="wrap_content"
         android:layout_height="56dp"
+        android:layout_gravity="start|center_vertical"
         android:adjustViewBounds="true"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/logo_mirumemo" />
-</LinearLayout>
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo_mirumemo"
+        android:contentDescription="@string/app_name" />
+</FrameLayout>

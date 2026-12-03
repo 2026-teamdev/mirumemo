@@ -1,34 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 画面名：共通トップバー
-ボタン→遷移先：ログアウト→MainActivity -->
+<!-- 共通部品：管理者用トップバー
+ボタン→遷移先：
+ログアウト→MainActivity（処理は後工程） -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:padding="16dp"
+    android:layout_height="56dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
     android:gravity="center_vertical"
     android:orientation="horizontal">
+
+    <!-- ロゴ -->
     <ImageView
         android:id="@+id/iv_logo"
-        android:layout_width="wrap_content"
-        android:layout_height="56dp"
-        android:adjustViewBounds="true"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/logo_mirumemo" />
-
-    <Space
         android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:layout_weight="1" />
+        android:layout_height="56dp"
+        android:layout_weight="1"
+        android:adjustViewBounds="true"
+        android:scaleType="fitStart"
+        android:src="@drawable/logo_mirumemo"
+        android:contentDescription="@string/app_name" />
 
+    <!-- ログアウト -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_logout"
+        style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:minHeight="48dp"
         android:text="@string/mm_common_btn_logout_text"
         android:textColor="@color/mm_primary"
-        android:textSize="16sp"
-        style="@style/Widget.Material3.Button.TextButton" />
+        android:textSize="14sp" />
 </LinearLayout>

@@ -1,54 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 共通色 -->
+<!-- 共通色：白・アイスブルー -->
 <resources>
+
     <!-- オープニングの背景 -->
-    <color
-        name="mm_splash_background">#FFFFFF</color>
+    <color name="mm_splash_background">#FFFFFF</color>
 
-    <color
-        name="mm_background">#FFFBFE</color>
+    <!-- 基本色 -->
+    <color name="mm_background">#FFFFFF</color>
+    <color name="mm_text">#20242B</color>
+    <color name="mm_primary">#286CB0</color>
+    <color name="mm_on_primary">#FFFFFF</color>
 
-    <color
-        name="mm_text">#1D1B20</color>
+    <!-- 一覧・枠線 -->
+    <color name="mm_list_background">#F5F8FA</color>
+    <color name="mm_border">#DCE3E9</color>
+    <color name="user_divider">#DCE3E9</color>
 
-    <color
-        name="mm_primary">#6750A4</color>
+    <!-- リンク -->
+    <color name="link_blue">#286CB0</color>
 
-    <color
-        name="mm_on_primary">#FFFFFF</color>
-
-    <color
-        name="mm_list_background">#F3EDF7</color>
-
-    <color
-        name="link_blue">#0645AD</color>
-
-    <color
-        name="user_divider">#808080</color>
-
-    <color
-        name="nav_selected">#6750A4</color>
-
-    <color
-        name="nav_unselected">#757575</color>
-
-    <color
-        name="mm_border">#D9D9D9</color>
+    <!-- ボトムナビ -->
+    <color name="nav_selected">#286CB0</color>
+    <color name="nav_unselected">#747D88</color>
 
     <!-- 集計グラフ用の色 -->
-    <color
-        name="chart_color_1">#6750A4</color>
+    <color name="chart_color_1">#286CB0</color>
+    <color name="chart_color_2">#B66081</color>
+    <color name="chart_color_3">#88939F</color>
+    <color name="chart_color_4">#318579</color>
+    <color name="chart_color_5">#B58528</color>
 
-    <color
-        name="chart_color_2">#D81B60</color>
+    <!-- ホーム画面 -->
+    <color name="mm_home_background">#FFFFFF</color>
+    <color name="mm_home_text">#20242B</color>
+    <color name="mm_home_secondary">#69717D</color>
+    <color name="mm_home_accent">#286CB0</color>
 
-    <color
-        name="chart_color_3">#9E9E9E</color>
+    <!-- 泡 -->
+    <color name="mm_bubble_border">#79B9DB</color>
+    <color name="mm_bubble_fill">#E5F2FA</color>
+    <color name="mm_bubble_highlight">#99FFFFFF</color>
+    <color name="mm_bubble_clear">#00FFFFFF</color>
 
-    <color
-        name="chart_color_4">#00897B</color>
-
-    <color
-        name="chart_color_5">#F9A825</color>
+    <!-- Material部品の背景・選択色 -->
+    <color name="mm_surface">#FFFFFF</color>
+    <color name="mm_surface_variant">#F1F5F8</color>
+    <color name="mm_primary_container">#E6F2FA</color>
+    <color name="mm_on_primary_container">#174A75</color>
 
 </resources>

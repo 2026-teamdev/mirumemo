@@ -53,7 +53,7 @@
         <!-- 会員機能 -->
         <activity
             android:name=".MyPageActivity"
-            android:exported="false" />
+            android:exported="true" />
 
         <activity
             android:name=".RecordActivity"
